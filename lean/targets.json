@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-000301-32A7-KarpVishnyakova2025OpenProblem2",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix any real $a>0$ and let $f,g\\in\\mathbb R[x]$ be nonzero polynomials. Define the numerator polynomials $\\widehat w_f,\\widehat w_g$ by\n\n$$\n\\begin{aligned}\n\\sum_{n=0}^{\\infty} f(n)\\frac{(a)_n}{n!}x^n\n  &=\\frac{\\widehat w_f(x)}{(1-x)^{\\deg f+a}},\\\\\n\\sum_{n=0}^{\\infty} g(n)\\frac{(a)_n}{n!}x^n\n  &=\\frac{\\widehat w_g(x)}{(1-x)^{\\deg g+a}}.\n\\end{aligned}\n$$\n\nAssume that every complex zero of each of $\\widehat w_f$ and $\\widehat w_g$ is real and strictly negative. Define the numerator polynomial $\\widehat w_{fg}$ for the ordinary polynomial product $fg$ by\n\n$$\n\\sum_{n=0}^{\\infty} f(n)g(n)\\frac{(a)_n}{n!}x^n\n  =\\frac{\\widehat w_{fg}(x)}{(1-x)^{\\deg f+\\deg g+a}}.\n$$\n\nIs $\\widehat w_{fg}$ necessarily nonzero, with every complex zero real and strictly negative?",
+          "title": "Karp and Vishnyakova’s Open Problem 2 on negative zeros of generalized Eulerian numerators",
+          "value": "For a fixed positive parameter, the claim gives a product closure rule for real polynomials whose associated generalized Eulerian numerators have only real, strictly negative zeros."
+        },
+        "zh": {
+          "statement": "任取实数 $a>0$，设 $f,g\\in\\mathbb R[x]$ 为非零多项式。用下列级数恒等式定义分子多项式 $\\widehat w_f,\\widehat w_g$。\n\n$$\n\\begin{aligned}\n\\sum_{n=0}^{\\infty} f(n)\\frac{(a)_n}{n!}x^n\n  &=\\frac{\\widehat w_f(x)}{(1-x)^{\\deg f+a}},\\\\\n\\sum_{n=0}^{\\infty} g(n)\\frac{(a)_n}{n!}x^n\n  &=\\frac{\\widehat w_g(x)}{(1-x)^{\\deg g+a}}.\n\\end{aligned}\n$$\n\n假设 $\\widehat w_f$ 与 $\\widehat w_g$ 的每个复零点都是严格负的实数。对普通多项式乘积 $fg$，用下列级数恒等式定义分子多项式 $\\widehat w_{fg}$。\n\n$$\n\\sum_{n=0}^{\\infty} f(n)g(n)\\frac{(a)_n}{n!}x^n\n  =\\frac{\\widehat w_{fg}(x)}{(1-x)^{\\deg f+\\deg g+a}}.\n$$\n\n$\\widehat w_{fg}$ 是否必为非零多项式，且其每个复零点都是严格负的实数？",
+          "title": "Karp 与 Vishnyakova 关于广义欧拉分子多项式负零点的开放问题 2",
+          "value": "对任意固定的正实参数，该命题给出一条乘法封闭性结论，适用于广义欧拉分子多项式仅有严格负实零点的实多项式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dmitrii Karp",
+          "Anna Vishnyakova"
+        ],
+        "locator": "arXiv:2509.13897v1. §2.1, Open Problem 2, p. 9.",
+        "path": "README.md",
+        "prior_credit": "Karp and Vishnyakova pose the positive-real-parameter two-factor extension in Open Problem 2 and credit David G. Wagner’s Theorem 0.2 for the case $a=1$. TrureTuring’s fixed Lean declaration proves the full two-factor statement.",
+        "revision": "af2ea876a384f0d9c877a6616aab51e4692a9aa0",
+        "sha256": "263e7fa9e09375afc3b29086f8d3d54b39e91ddde0a77eb0e899e0a8bcc64716"
+      },
+      "state": "preparing",
+      "target_digest": "caeda113e1e55c83080db8945bef2cd6be4b31bd74e0152ad07f7f04f0760b4a"
+    }
+  }
 }
