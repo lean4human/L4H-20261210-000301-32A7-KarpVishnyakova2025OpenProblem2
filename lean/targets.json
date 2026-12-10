@@ -24,6 +24,30 @@
           "value": "对任意固定的正实参数，该命题给出一条乘法封闭性结论，适用于广义欧拉分子多项式仅有严格负实零点的实多项式。"
         }
       },
+      "review": {
+        "boundary_cases": "The frozen assumptions retain index zero, degree-zero nonzero factors, empty root sets for nonzero constant numerators, and repeated negative zeros. The target allows a numerator’s degree to drop.",
+        "correspondence": {
+          "conclusion": "The target returns wfg ≠ 0 together with StrictNegative wfg, which is the paper’s requested output plus the nonvanishing forced by the defining identity and nonzero factors.",
+          "correspondence": "The frozen README, decoded bilingual fields, Target.lean, paper v1 pages 2 and 8–9, and fixed upstream declaration all agree on the objects, exponents, quantifier order, root direction, and product direction.",
+          "definitions": "The request uses the rising Pochhammer coefficient, the ordinary polynomial product, formal PowerSeries identities, and the three numerator witnesses with the stated degree exponents.",
+          "hypotheses": "The Lean target quantifies one shared real a with 0<a, nonzero real polynomials f and g, the three exact series equalities, and strict-negative root predicates for wf and wg.",
+          "reviewer": "site-review-jnBmBI9glPI1Zvc9yXbVCqErEXT8OquY3Elu5bSW1e8",
+          "scope": "This review covers Karp–Vishnyakova Open Problem 2, its related same-paper questions, the frozen revision, formula rendering, and the fixed TrureTuring proof citation.",
+          "source_statement": "The paper’s Open Problem 2 asks for the product numerator from the third series to have only real negative zeros when the two input numerators do."
+        },
+        "dependencies": "The target’s product degree is justified by natDegree_mul for nonzero f and g, and the fixed declaration uses Numerator.numerator_unique plus the TwoFactor interval-product theorem at the pinned revision.",
+        "domains": "The source uses real a and real-coefficient polynomials, while Lean uses ℝ and ℝ[X]; complex roots are checked after the algebraMap ℝ ℂ, with the same strict inequality on real parts.",
+        "evidence": {
+          "audit_sha256": "23bd20c4ef2dfed6a064ed385df9ca887d4ac89435136804bd7c43e2e402c6d5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5d18c49a5076f620a9ae510c534364d5d33a4d112e03ae86d7d66cdc46f2f18b"
+        },
+        "nonvacuity": "The fixed numerator_series and numerator_unique establish existence and uniqueness for each factor and the product. Numerator_ne_zero rules out the zero polynomial for each nonzero factor and their product.",
+        "preparer": "site-publication-af2ea876a384f0d9c877a6616aab51e4692a9aa0",
+        "reviewer": "site-review-jnBmBI9glPI1Zvc9yXbVCqErEXT8OquY3Elu5bSW1e8",
+        "source_sha256": "263e7fa9e09375afc3b29086f8d3d54b39e91ddde0a77eb0e899e0a8bcc64716",
+        "target_digest": "caeda113e1e55c83080db8945bef2cd6be4b31bd74e0152ad07f7f04f0760b4a"
+      },
       "source": {
         "authors": [
           "Dmitrii Karp",
@@ -35,7 +59,7 @@
         "revision": "af2ea876a384f0d9c877a6616aab51e4692a9aa0",
         "sha256": "263e7fa9e09375afc3b29086f8d3d54b39e91ddde0a77eb0e899e0a8bcc64716"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "caeda113e1e55c83080db8945bef2cd6be4b31bd74e0152ad07f7f04f0760b4a"
     }
   }

@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Strict positivity excludes a=0 as in the source, while all positive real values remain admissible.",
+      "clause": "parameter",
+      "conclusion": "The target concludes for every admissible a, with no specialization to a=1 or to an integer parameter.",
+      "definitions": "The real parameter is represented by ℝ and is used unchanged in every weighted series and every binomial exponent.",
+      "dependencies": "The pinned proof passes the same ha : 0 < a to numerator uniqueness and the interval-product theorem.",
+      "hypotheses": "The sole parameter hypothesis is strict positivity, exactly the paper’s a>0 condition.",
+      "nonvacuity": "Positive a makes every rising Pochhammer weight positive, supporting the nonzero numerator argument used by the fixed proof.",
+      "quantifiers": "The source says fix any real a>0, and the target begins with ∀ (a : ℝ), 0 < a →, preserving universal scope and direction.",
+      "scope_and_credit": "This is the positive-real-parameter extension posed by Karp and Vishnyakova, with Wagner cited only for the a=1 special case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Nonzero constant factors are admitted and have natDegree zero, as the frozen assumptions specify.",
+      "clause": "factor-domain",
+      "conclusion": "The factor-domain clause feeds the two input series and the ordinary product used in the conclusion.",
+      "definitions": "f and g are ℝ[X] polynomials, matching real polynomials with ordinary finite degree in the paper.",
+      "dependencies": "The fixed proof invokes natDegree_mul hf hg and uses mul_ne_zero hf hg.",
+      "hypotheses": "Both factors are explicitly nonzero, so natDegree and the product degree identity are well-defined in the intended sense.",
+      "nonvacuity": "The nonzero factor hypotheses imply f*g is nonzero and prevent a vacuous product numerator.",
+      "quantifiers": "The target universally quantifies f, g and three witnesses, then requires f ≠ 0 and g ≠ 0 before the series hypotheses.",
+      "scope_and_credit": "Open Problem 2 of Karp and Vishnyakova covers these factors of arbitrary finite degree.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The n=0 coefficient and degree-zero constants are included by the PowerSeries definition and natDegree convention.",
+      "clause": "f-series",
+      "conclusion": "Numerator.numerator_unique identifies wf with the sole polynomial satisfying the defining equality.",
+      "definitions": "weightedSeries uses f.eval at natural n multiplied by ascPochhammer a n divided by n.factorial, while binomial encodes (1-x)^(-(a+deg f)).",
+      "dependencies": "Numerator.numerator_unique is the fixed upstream lemma matching this defining equality.",
+      "hypotheses": "The equality is assumed with an arbitrary polynomial witness wf, exactly allowing the numerator supplied by the source definition.",
+      "nonvacuity": "For f ≠ 0 and a>0, the fixed numerator theorem proves the unique witness is nonzero.",
+      "quantifiers": "For the same arbitrary a and f, the source defines the f numerator through one formal generating-series equality, and the target has that exact implication.",
+      "scope_and_credit": "This clause is the first identity of Karp–Vishnyakova’s Open Problem 2, with no extra normalization imposed.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree-zero nonzero g and its empty root set are covered by the same definitions.",
+      "clause": "g-series",
+      "conclusion": "Uniqueness identifies wg with the corresponding generalized Eulerian numerator.",
+      "definitions": "The target uses g.eval, the same rising weight, and exponent a+g.natDegree, matching the second source denominator.",
+      "dependencies": "The proof invokes numerator_unique a ha g wg and then rewrites the input root predicate.",
+      "hypotheses": "The exact PowerSeries equality is assumed for witness wg before the root predicate is applied.",
+      "nonvacuity": "Numerator.numerator_ne_zero applies to g using hg and the shared positive parameter hypothesis ha.",
+      "quantifiers": "The g identity is universally quantified under the same a and factor context, with no swapped or independent parameter.",
+      "scope_and_credit": "This is the second source identity and carries the same authorship and open-question status as the f clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated roots are allowed by the roots predicate, and constant nonzero numerators satisfy it vacuously because their root set is empty.",
+      "clause": "input-roots",
+      "conclusion": "The two conjuncts exclude roots with nonzero imaginary part and real roots at zero or to its right.",
+      "definitions": "StrictNegative maps a real polynomial to ℂ and states z.im = 0 ∧ z.re < 0 for every root in the mapped polynomial’s roots.",
+      "dependencies": "The fixed proof transports these predicates through strictNegative_iff and the nonzero evaluations at zero.",
+      "hypotheses": "The predicates are attached to wf and wg, the witnesses fixed by the preceding series equalities.",
+      "nonvacuity": "The series identities and nonzero factors force the input witnesses to be nonzero even though StrictNegative itself is vacuous on zero polynomials.",
+      "quantifiers": "The paper requires every complex zero of each input numerator to satisfy both reality and strict negativity, and the target assumes both predicates separately.",
+      "scope_and_credit": "This is exactly the hypothesis in the paper’s Open Problem 2 and is distinct from the closed interval [-1,0] question in arXiv:2608.03723.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree additivity applies even when a factor is a nonzero constant. The numerator witness may have lower degree than the factor product.",
+      "clause": "product-series",
+      "conclusion": "The target’s exponent a+f.natDegree+g.natDegree agrees with the source after natDegree_mul for nonzero factors.",
+      "definitions": "The coefficient is f(n)g(n)(a)_n/n!, the polynomial is the ordinary product f*g, and the denominator exponent is a+deg f+deg g.",
+      "dependencies": "The proof rewrites the product degree with natDegree_mul and invokes numerator_unique for f*g.",
+      "hypotheses": "The witness wfg is constrained by the exact PowerSeries identity before the desired root conclusion.",
+      "nonvacuity": "The product factor is nonzero and the fixed numerator theorem rules out an identically zero wfg.",
+      "quantifiers": "The product identity is assumed in the same universal context and uses the single shared parameter a.",
+      "scope_and_credit": "Open Problem 2 uses the ordinary polynomial product, which yields the termwise product of the evaluations and a single rising weight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conclusion permits repeated roots and degree-zero constant output, while excluding a zero output polynomial.",
+      "clause": "output-conclusion",
+      "conclusion": "The output root condition matches page 9. The defining series forces nonvanishing because f*g is nonzero and the fixed numerator_ne_zero applies.",
+      "definitions": "The output is expressed as wfg ≠ 0 ∧ StrictNegative wfg, with StrictNegative carrying both real and strictly negative root conditions.",
+      "dependencies": "Numerator.openProblem2 applies the interval-product theorem and rewrites all three witnesses by numerator_unique.",
+      "hypotheses": "The conclusion depends on the three defining identities, nonzero factors, and both input StrictNegative hypotheses.",
+      "nonvacuity": "The fixed proof obtains nonzeroness from numerator_ne_zero for f*g, so the output assertion is substantive.",
+      "quantifiers": "The source asks whether the product numerator has the stated root property, and the target concludes that property for the universally quantified input data.",
+      "scope_and_credit": "The declaration is a formal resolution of the source’s open question, while the paper remains credited as the origin.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The n=0 weight is one, and the frozen assumptions explicitly retain the formal-series and constant-factor conventions.",
+      "clause": "pochhammer-weight",
+      "conclusion": "The three equalities therefore have the same formal-series meaning as the paper’s displayed equations.",
+      "definitions": "ascPochhammer evaluation gives (a)_n, division by factorial supplies (a)_n/n!, and PowerSeries represents identities in ℝ[[x]].",
+      "dependencies": "The fixed upstream binomial_coeff and numerator_zero lemmas establish the coefficient and endpoint correspondence.",
+      "hypotheses": "Every displayed series uses coefficients indexed by n ≥ 0, with a single rising factorial divided by n! for each coefficient.",
+      "nonvacuity": "For a>0 each rising weight is positive, including the value one at index zero. The formal series for a nonzero factor has a nonzero coefficient.",
+      "quantifiers": "The source convention covers n=0 and all n≥1, and the target’s natural-number coefficient definition covers the same index range.",
+      "scope_and_credit": "The rising weight comes from equation (3) on page 2 and is used in all three series of Open Problem 2 on page 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Formal power series do not require a numerical value of X. The real binomial exponent also covers positive noninteger a.",
+      "clause": "formal-inverse",
+      "conclusion": "The formal binomial factor has the prescribed coefficient (b)_n/n! and constant coefficient one in each equality.",
+      "definitions": "Rescaling the binomial series of exponent −b by −1 substitutes −X for X and gives the formal expansion of (1−X)^(−b).",
+      "dependencies": "The fixed binomial_coeff and numerator_unique justify the coefficient formula and the witnessed interpretation of the ratio.",
+      "hypotheses": "The three equalities in PowerSeries ℝ implement the frozen convention of division by (1−X)^b using its formal inverse.",
+      "nonvacuity": "The binomial series has constant coefficient one and admits the formal inverse binomial (−b), so each polynomial witness is uniquely defined.",
+      "quantifiers": "For each of the three denominator exponents b, the defining identity is read coefficientwise at every natural index.",
+      "scope_and_credit": "The three denominator powers are from Open Problem 2 on page 9. The frozen README states the formal interpretation explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The frozen README allows nonzero constants and repeated negative roots. The Lean statement also allows lower numerator degree through its unrestricted witness types.",
+      "clause": "constant-boundaries",
+      "conclusion": "Empty root sets satisfy the input predicate vacuously, while the output additionally carries explicit nonzeroness.",
+      "definitions": "StrictNegative is a universal condition over the mapped polynomial root multiset and requires imaginary part zero and real part below zero.",
+      "dependencies": "The fixed numerator_series and binomial_coeff supply the identity for a constant factor. The two root hypotheses use the same definition as the output predicate.",
+      "hypotheses": "The factor hypotheses only exclude the zero polynomial, exactly as the source assumptions do.",
+      "nonvacuity": "Taking f=g=1 gives all three numerators equal to 1 for each positive a by the binomial coefficient identity, so the input hypotheses can hold.",
+      "quantifiers": "The root predicate quantifies over all roots without imposing a positive degree, so it remains applicable to constants.",
+      "scope_and_credit": "This boundary treatment follows the frozen record and preserves the paper’s finite-polynomial scope without changing its attribution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5d18c49a5076f620a9ae510c534364d5d33a4d112e03ae86d7d66cdc46f2f18b",
+  "repository": "lean4human/L4H-20261210-000301-32A7-KarpVishnyakova2025OpenProblem2",
+  "reviewer_operation": "site-review-jnBmBI9glPI1Zvc9yXbVCqErEXT8OquY3Elu5bSW1e8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Equation (3) on page 2 gives the weight and numerator convention. The v1 question on page 9 fixes one positive a, two real factors with defined degrees, both strict negative-real root premises, and the third defining series for their product. The frozen README and target preserve these conditions and ask for the product root property. Numerator_series and numerator_unique give the three witnesses, and numerator_ne_zero gives the explicit nonzero output. The ordinary degree convention admits nonzero constants. The paper attributes the a=1 antecedent to Wagner on page 8.",
+  "source_digest": "263e7fa9e09375afc3b29086f8d3d54b39e91ddde0a77eb0e899e0a8bcc64716",
+  "target_id": "proposition"
+}

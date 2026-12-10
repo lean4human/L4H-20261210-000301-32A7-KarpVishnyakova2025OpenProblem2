@@ -1,0 +1,130 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix any real $a>0$ and let $f,g\\in\\mathbb R[x]$ be nonzero polynomials. Define the numerator polynomials $\\widehat w_f,\\widehat w_g$ by",
+      "id": "parameter",
+      "lean_fragment": "  ∀ (a : ℝ), 0 < a →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix any real $a>0$ and let $f,g\\in\\mathbb R[x]$ be nonzero polynomials. Define the numerator polynomials $\\widehat w_f,\\widehat w_g$ by",
+      "id": "factor-domain",
+      "lean_fragment": "    ∀ (f g wf wg wfg : ℝ[X]), f ≠ 0 → g ≠ 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{n=0}^{\\infty} f(n)\\frac{(a)_n}{n!}x^n\n  &=\\frac{\\widehat w_f(x)}{(1-x)^{\\deg f+a}},\\\\",
+      "id": "f-series",
+      "lean_fragment": "      KarpVishnyakova2025OpenProblem2.weightedSeries a f =\n        (wf : PowerSeries ℝ) * KarpVishnyakova2025OpenProblem2.binomial (a + f.natDegree) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{n=0}^{\\infty} g(n)\\frac{(a)_n}{n!}x^n\n  &=\\frac{\\widehat w_g(x)}{(1-x)^{\\deg g+a}}.",
+      "id": "g-series",
+      "lean_fragment": "      KarpVishnyakova2025OpenProblem2.weightedSeries a g =\n        (wg : PowerSeries ℝ) * KarpVishnyakova2025OpenProblem2.binomial (a + g.natDegree) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume that every complex zero of each of $\\widehat w_f$ and $\\widehat w_g$ is real and strictly negative. Define the numerator polynomial $\\widehat w_{fg}$ for the ordinary polynomial product $fg$ by",
+      "id": "input-roots",
+      "lean_fragment": "      KarpVishnyakova2025OpenProblem2.StrictNegative wf →\n      KarpVishnyakova2025OpenProblem2.StrictNegative wg →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{n=0}^{\\infty} f(n)g(n)\\frac{(a)_n}{n!}x^n\n  =\\frac{\\widehat w_{fg}(x)}{(1-x)^{\\deg f+\\deg g+a}}.",
+      "id": "product-series",
+      "lean_fragment": "      KarpVishnyakova2025OpenProblem2.weightedSeries a (f * g) =\n        (wfg : PowerSeries ℝ) *\n          KarpVishnyakova2025OpenProblem2.binomial (a + f.natDegree + g.natDegree) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $\\widehat w_{fg}$ necessarily nonzero, with every complex zero real and strictly negative?",
+      "id": "output-conclusion",
+      "lean_fragment": "      wfg ≠ 0 ∧ KarpVishnyakova2025OpenProblem2.StrictNegative wfg",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $(a)_0=1$ and $(a)_n=\\prod_{j=0}^{n-1}(a+j)$ for $n\\ge 1$. Read each identity in $\\mathbb R[[x]]$, where division by $(1-x)^b$ means multiplication by its formal inverse $\\sum_{n\\ge 0}(b)_n x^n/n!$. Nonzero constant factors are allowed and have degree zero. Nonzero constant numerators satisfy the zero condition vacuously, and repeated negative zeros are allowed.",
+      "id": "pochhammer-weight",
+      "lean_fragment": "noncomputable def KarpVishnyakova2025OpenProblem2.weight (a : ℝ) (n : ℕ) : ℝ :=\n  (ascPochhammer ℝ n).eval a\n\n/-- The formal expansion of `(1 - X)^(-b)` for a real exponent parameter. -/\nnoncomputable def KarpVishnyakova2025OpenProblem2.binomial (b : ℝ) : PowerSeries ℝ :=\n  PowerSeries.rescale (-1) (PowerSeries.binomialSeries ℝ (-b))\n\n/-- The series with coefficients `f(n) (a)_n / n!`. -/\nnoncomputable def KarpVishnyakova2025OpenProblem2.weightedSeries\n    (a : ℝ) (f : ℝ[X]) : PowerSeries ℝ :=\n  PowerSeries.mk fun n => f.eval (n : ℝ) * (KarpVishnyakova2025OpenProblem2.weight a n / n.factorial)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $(a)_0=1$ and $(a)_n=\\prod_{j=0}^{n-1}(a+j)$ for $n\\ge 1$. Read each identity in $\\mathbb R[[x]]$, where division by $(1-x)^b$ means multiplication by its formal inverse $\\sum_{n\\ge 0}(b)_n x^n/n!$. Nonzero constant factors are allowed and have degree zero. Nonzero constant numerators satisfy the zero condition vacuously, and repeated negative zeros are allowed.",
+      "id": "formal-inverse",
+      "lean_fragment": "/-- The formal expansion of `(1 - X)^(-b)` for a real exponent parameter. -/\nnoncomputable def KarpVishnyakova2025OpenProblem2.binomial (b : ℝ) : PowerSeries ℝ :=\n  PowerSeries.rescale (-1) (PowerSeries.binomialSeries ℝ (-b))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $(a)_0=1$ and $(a)_n=\\prod_{j=0}^{n-1}(a+j)$ for $n\\ge 1$. Read each identity in $\\mathbb R[[x]]$, where division by $(1-x)^b$ means multiplication by its formal inverse $\\sum_{n\\ge 0}(b)_n x^n/n!$. Nonzero constant factors are allowed and have degree zero. Nonzero constant numerators satisfy the zero condition vacuously, and repeated negative zeros are allowed.",
+      "id": "constant-boundaries",
+      "lean_fragment": "def KarpVishnyakova2025OpenProblem2.StrictNegative (p : ℝ[X]) : Prop :=\n  ∀ z ∈ (p.map (algebraMap ℝ ℂ)).roots, z.im = 0 ∧ z.re < 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-af2ea876a384f0d9c877a6616aab51e4692a9aa0",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target records the complete three-series question, while the fixed TrureTuring declaration proves the resulting universal implication for the product numerator.",
+      "credit": "Dmitrii Karp and Anna Vishnyakova pose the question in arXiv:2509.13897v1 §2.1 p. 9, crediting Wagner’s Theorem 0.2 for a=1; TrureTuring supplies the cited formal proof.",
+      "motivation": "The paper’s §2.1 Open Problem 2 asks whether generalized Eulerian numerator zeros stay real and strictly negative under a two-factor product for every positive parameter.",
+      "statement": "Fix any real $a>0$ and let $f,g\\in\\mathbb R[x]$ be nonzero polynomials. Define the numerator polynomials $\\widehat w_f,\\widehat w_g$ by\n\n$$\n\\begin{aligned}\n\\sum_{n=0}^{\\infty} f(n)\\frac{(a)_n}{n!}x^n\n  &=\\frac{\\widehat w_f(x)}{(1-x)^{\\deg f+a}},\\\\\n\\sum_{n=0}^{\\infty} g(n)\\frac{(a)_n}{n!}x^n\n  &=\\frac{\\widehat w_g(x)}{(1-x)^{\\deg g+a}}.\n\\end{aligned}\n$$\n\nAssume that every complex zero of each of $\\widehat w_f$ and $\\widehat w_g$ is real and strictly negative. Define the numerator polynomial $\\widehat w_{fg}$ for the ordinary polynomial product $fg$ by\n\n$$\n\\sum_{n=0}^{\\infty} f(n)g(n)\\frac{(a)_n}{n!}x^n\n  =\\frac{\\widehat w_{fg}(x)}{(1-x)^{\\deg f+\\deg g+a}}.\n$$\n\nIs $\\widehat w_{fg}$ necessarily nonzero, with every complex zero real and strictly negative?",
+      "title": "Karp and Vishnyakova’s Open Problem 2 on negative zeros of generalized Eulerian numerators"
+    },
+    "zh": {
+      "contribution": "冻结目标完整记录三份生成级数、输入根条件和乘积分子的结论，固定的 TrureTuring 声明证明了这个全称蕴含。",
+      "credit": "Dmitrii Karp 与 Anna Vishnyakova 在 arXiv:2509.13897v1 第 2.1 节第 9 页提出问题，并将 a=1 的情形归于 Wagner 定理 0.2；TrureTuring 提供固定形式化证明。",
+      "motivation": "论文第 2.1 节开放问题 2 询问，对每个正参数，两因子乘积得到的广义欧拉分子多项式是否仍只有严格负实零点。",
+      "statement": "任取实数 $a>0$，设 $f,g\\in\\mathbb R[x]$ 为非零多项式。用下列级数恒等式定义分子多项式 $\\widehat w_f,\\widehat w_g$。\n\n$$\n\\begin{aligned}\n\\sum_{n=0}^{\\infty} f(n)\\frac{(a)_n}{n!}x^n\n  &=\\frac{\\widehat w_f(x)}{(1-x)^{\\deg f+a}},\\\\\n\\sum_{n=0}^{\\infty} g(n)\\frac{(a)_n}{n!}x^n\n  &=\\frac{\\widehat w_g(x)}{(1-x)^{\\deg g+a}}.\n\\end{aligned}\n$$\n\n假设 $\\widehat w_f$ 与 $\\widehat w_g$ 的每个复零点都是严格负的实数。对普通多项式乘积 $fg$，用下列级数恒等式定义分子多项式 $\\widehat w_{fg}$。\n\n$$\n\\sum_{n=0}^{\\infty} f(n)g(n)\\frac{(a)_n}{n!}x^n\n  =\\frac{\\widehat w_{fg}(x)}{(1-x)^{\\deg f+\\deg g+a}}.\n$$\n\n$\\widehat w_{fg}$ 是否必为非零多项式，且其每个复零点都是严格负的实数？",
+      "title": "Karp 与 Vishnyakova 关于广义欧拉分子多项式负零点的开放问题 2"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-000301-32A7-KarpVishnyakova2025OpenProblem2",
+  "review_scope": {
+    "boundary_cases": "The frozen assumptions retain index zero, degree-zero nonzero factors, empty root sets for nonzero constant numerators, and repeated negative zeros. The target allows a numerator’s degree to drop.",
+    "correspondence": {
+      "conclusion": "The target returns wfg ≠ 0 together with StrictNegative wfg, which is the paper’s requested output plus the nonvanishing forced by the defining identity and nonzero factors.",
+      "correspondence": "The frozen README, decoded bilingual fields, Target.lean, paper v1 pages 2 and 8–9, and fixed upstream declaration all agree on the objects, exponents, quantifier order, root direction, and product direction.",
+      "definitions": "The request uses the rising Pochhammer coefficient, the ordinary polynomial product, formal PowerSeries identities, and the three numerator witnesses with the stated degree exponents.",
+      "hypotheses": "The Lean target quantifies one shared real a with 0<a, nonzero real polynomials f and g, the three exact series equalities, and strict-negative root predicates for wf and wg.",
+      "reviewer": "site-review-jnBmBI9glPI1Zvc9yXbVCqErEXT8OquY3Elu5bSW1e8",
+      "scope": "This review covers Karp–Vishnyakova Open Problem 2, its related same-paper questions, the frozen revision, formula rendering, and the fixed TrureTuring proof citation.",
+      "source_statement": "The paper’s Open Problem 2 asks for the product numerator from the third series to have only real negative zeros when the two input numerators do."
+    },
+    "dependencies": "The target’s product degree is justified by natDegree_mul for nonzero f and g, and the fixed declaration uses Numerator.numerator_unique plus the TwoFactor interval-product theorem at the pinned revision.",
+    "domains": "The source uses real a and real-coefficient polynomials, while Lean uses ℝ and ℝ[X]; complex roots are checked after the algebraMap ℝ ℂ, with the same strict inequality on real parts.",
+    "nonvacuity": "The fixed numerator_series and numerator_unique establish existence and uniqueness for each factor and the product. Numerator_ne_zero rules out the zero polynomial for each nonzero factor and their product.",
+    "preparer": "site-publication-af2ea876a384f0d9c877a6616aab51e4692a9aa0",
+    "reviewer": "site-review-jnBmBI9glPI1Zvc9yXbVCqErEXT8OquY3Elu5bSW1e8",
+    "source_sha256": "263e7fa9e09375afc3b29086f8d3d54b39e91ddde0a77eb0e899e0a8bcc64716",
+    "target_digest": "caeda113e1e55c83080db8945bef2cd6be4b31bd74e0152ad07f7f04f0760b4a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dmitrii Karp",
+      "Anna Vishnyakova"
+    ],
+    "locator": "arXiv:2509.13897v1. §2.1, Open Problem 2, p. 9.",
+    "path": "README.md",
+    "prior_credit": "Karp and Vishnyakova pose the positive-real-parameter two-factor extension in Open Problem 2 and credit David G. Wagner’s Theorem 0.2 for the case $a=1$. TrureTuring’s fixed Lean declaration proves the full two-factor statement.",
+    "revision": "af2ea876a384f0d9c877a6616aab51e4692a9aa0",
+    "sha256": "263e7fa9e09375afc3b29086f8d3d54b39e91ddde0a77eb0e899e0a8bcc64716"
+  },
+  "source_digest": "263e7fa9e09375afc3b29086f8d3d54b39e91ddde0a77eb0e899e0a8bcc64716",
+  "sources": {
+    "README.md": {
+      "sha256": "263e7fa9e09375afc3b29086f8d3d54b39e91ddde0a77eb0e899e0a8bcc64716"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial\n\n/-- The rising Pochhammer symbol. -/\nnoncomputable def KarpVishnyakova2025OpenProblem2.weight (a : ℝ) (n : ℕ) : ℝ :=\n  (ascPochhammer ℝ n).eval a\n\n/-- The formal expansion of `(1 - X)^(-b)` for a real exponent parameter. -/\nnoncomputable def KarpVishnyakova2025OpenProblem2.binomial (b : ℝ) : PowerSeries ℝ :=\n  PowerSeries.rescale (-1) (PowerSeries.binomialSeries ℝ (-b))\n\n/-- The series with coefficients `f(n) (a)_n / n!`. -/\nnoncomputable def KarpVishnyakova2025OpenProblem2.weightedSeries\n    (a : ℝ) (f : ℝ[X]) : PowerSeries ℝ :=\n  PowerSeries.mk fun n => f.eval (n : ℝ) * (KarpVishnyakova2025OpenProblem2.weight a n / n.factorial)\n\n/-- Every complex root is real and strictly negative. -/\ndef KarpVishnyakova2025OpenProblem2.StrictNegative (p : ℝ[X]) : Prop :=\n  ∀ z ∈ (p.map (algebraMap ℝ ℂ)).roots, z.im = 0 ∧ z.re < 0\n\n/-- Karp and Vishnyakova, arXiv:2509.13897v1, Open Problem 2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (a : ℝ), 0 < a →\n    ∀ (f g wf wg wfg : ℝ[X]), f ≠ 0 → g ≠ 0 →\n      KarpVishnyakova2025OpenProblem2.weightedSeries a f =\n        (wf : PowerSeries ℝ) * KarpVishnyakova2025OpenProblem2.binomial (a + f.natDegree) →\n      KarpVishnyakova2025OpenProblem2.weightedSeries a g =\n        (wg : PowerSeries ℝ) * KarpVishnyakova2025OpenProblem2.binomial (a + g.natDegree) →\n      KarpVishnyakova2025OpenProblem2.weightedSeries a (f * g) =\n        (wfg : PowerSeries ℝ) *\n          KarpVishnyakova2025OpenProblem2.binomial (a + f.natDegree + g.natDegree) →\n      KarpVishnyakova2025OpenProblem2.StrictNegative wf →\n      KarpVishnyakova2025OpenProblem2.StrictNegative wg →\n      wfg ≠ 0 ∧ KarpVishnyakova2025OpenProblem2.StrictNegative wfg\n",
+    "state": "preparing",
+    "target_digest": "caeda113e1e55c83080db8945bef2cd6be4b31bd74e0152ad07f7f04f0760b4a"
+  },
+  "target_id": "proposition"
+}
